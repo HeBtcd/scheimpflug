@@ -1,0 +1,1633 @@
+{
+  "lens_validity_cases": [
+    {
+      "name": "valid_standard_50mm",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": true
+    },
+    {
+      "name": "valid_shift_and_tilt",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2500.0,
+        "shift_x": 5.0,
+        "shift_y": -4.0,
+        "tilt_x": 0.09,
+        "tilt_y": 0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": true
+    },
+    {
+      "name": "valid_negative_shifts_and_tilts",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": -15.0,
+        "shift_y": -12.0,
+        "tilt_x": -1.5,
+        "tilt_y": -1.5,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": true
+    },
+    {
+      "name": "invalid_zero_focal_length",
+      "lens": {
+        "focal_length": 0.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_negative_focal_length",
+      "lens": {
+        "focal_length": -50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_zero_f_number",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 0.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_negative_f_number",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": -2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_focus_equals_focal",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 50.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_focus_less_than_focal",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 49.5,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_zero_sensor_width",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 0.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_negative_sensor_height",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": -24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_tilt_x_eq_half_pi",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 1.5707963267948966,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_tilt_x_neg_over_half_pi",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": -1.6,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_tilt_y_eq_half_pi",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 1.5707963267948966,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    },
+    {
+      "name": "invalid_tilt_y_over_half_pi",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 2.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected_valid": false
+    }
+  ],
+  "projection_matrix_cases": [
+    {
+      "name": "zero_shift_50mm",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 100.0,
+      "far": 10000.0,
+      "expected": [
+        2.8058361391694726,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.2087542087542085,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.02020202020202,
+        -1.0,
+        0.0,
+        0.0,
+        -202.02020202020202,
+        0.0
+      ]
+    },
+    {
+      "name": "close_focus_breathing_50mm",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 4.0,
+        "focus_distance": 500.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 10.0,
+      "far": 5000.0,
+      "expected": [
+        3.0864197530864197,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.62962962962963,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.0040080160320641,
+        -1.0,
+        0.0,
+        0.0,
+        -20.04008016032064,
+        0.0
+      ]
+    },
+    {
+      "name": "shift_x_positive",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 6.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 50.0,
+      "far": 20000.0,
+      "expected": [
+        2.8058361391694726,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.2087542087542085,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.0,
+        -1.005012531328321,
+        -1.0,
+        0.0,
+        0.0,
+        -100.25062656641605,
+        0.0
+      ]
+    },
+    {
+      "name": "shift_y_rise",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 8.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 100.0,
+      "far": 10000.0,
+      "expected": [
+        2.8058361391694726,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.2087542087542085,
+        0.0,
+        0.0,
+        0.0,
+        0.6666666666666666,
+        -1.02020202020202,
+        -1.0,
+        0.0,
+        0.0,
+        -202.02020202020202,
+        0.0
+      ]
+    },
+    {
+      "name": "shift_xy_combined",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": -4.5,
+        "shift_y": 7.5,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 1.0,
+      "far": 1000.0,
+      "expected": [
+        2.8058361391694726,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        4.2087542087542085,
+        0.0,
+        0.0,
+        -0.25,
+        0.625,
+        -1.002002002002002,
+        -1.0,
+        0.0,
+        0.0,
+        -2.002002002002002,
+        0.0
+      ]
+    },
+    {
+      "name": "wide_24mm_rise",
+      "lens": {
+        "focal_length": 24.0,
+        "f_number": 2.8,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 5.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 50.0,
+      "far": 50000.0,
+      "expected": [
+        1.349527665317139,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.0242914979757085,
+        0.0,
+        0.0,
+        0.0,
+        0.4166666666666667,
+        -1.002002002002002,
+        -1.0,
+        0.0,
+        0.0,
+        -100.10010010010011,
+        0.0
+      ]
+    },
+    {
+      "name": "tele_85mm_shifted",
+      "lens": {
+        "focal_length": 85.0,
+        "f_number": 1.4,
+        "focus_distance": 4000.0,
+        "shift_x": 3.0,
+        "shift_y": -2.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "near": 200.0,
+      "far": 15000.0,
+      "expected": [
+        4.824748119767277,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        7.237122179650915,
+        0.0,
+        0.0,
+        0.16666666666666666,
+        -0.16666666666666666,
+        -1.027027027027027,
+        -1.0,
+        0.0,
+        0.0,
+        -405.4054054054054,
+        0.0
+      ]
+    }
+  ],
+  "focal_plane_cases": [
+    {
+      "name": "zero_tilt_pinhole_reduction",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -5000.0
+        },
+        "normal": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "name": "zero_tilt_close_focus",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 4.0,
+        "focus_distance": 500.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -500.0
+        },
+        "normal": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_x_pos",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 582.3266231713651,
+          "z": -158.86582779727118
+        },
+        "normal": {
+          "x": 0.0,
+          "y": -0.9647430111780172,
+          "z": 0.2631936974609618
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_x_neg",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": -0.12,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": -408.6254061758489,
+          "z": -60.78796159577164
+        },
+        "normal": {
+          "x": 0.0,
+          "y": 0.9891152544333961,
+          "z": 0.1471428334889541
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_y_pos",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.1,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -481.50185359683906,
+          "y": 0.0,
+          "z": -96.48114814202302
+        },
+        "normal": {
+          "x": 0.9805098180676549,
+          "y": 0.0,
+          "z": 0.19647009103915625
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_y_neg",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": -0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 725.263345740486,
+          "y": 0.0,
+          "z": -280.61002265017066
+        },
+        "normal": {
+          "x": -0.932627427896973,
+          "y": 0.0,
+          "z": 0.36084079693720417
+        }
+      }
+    },
+    {
+      "name": "combined_tilt_xy",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 330.8816448297833,
+          "y": 463.6056799080353,
+          "z": -86.12370522503757
+        },
+        "normal": {
+          "x": -0.5744003996555231,
+          "y": -0.8048052588675244,
+          "z": 0.14950811407663556
+        }
+      }
+    },
+    {
+      "name": "shift_and_tilt",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2500.0,
+        "shift_x": 5.0,
+        "shift_y": -4.0,
+        "tilt_x": 0.09,
+        "tilt_y": 0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -252.69581901842722,
+          "y": 379.61427931044454,
+          "z": -59.97707478810646
+        },
+        "normal": {
+          "x": 0.5493914100786305,
+          "y": -0.8253275618348862,
+          "z": 0.13039744708964268
+        }
+      }
+    },
+    {
+      "name": "extreme_tilt_past_vertical",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 4.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.5,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 100.15616551485202,
+          "z": 20.351350250858633
+        },
+        "normal": {
+          "x": 0.0,
+          "y": -0.9799737098156218,
+          "z": -0.19912691447970407
+        }
+      }
+    }
+  ],
+  "hinge_line_cases": [
+    {
+      "name": "zero_tilt_none",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": null
+    },
+    {
+      "name": "pure_tilt_x_pos",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 625.6671647805802,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 1.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_x_neg",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": -0.12,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": -417.6683492212914,
+          "z": 0.0
+        },
+        "direction": {
+          "x": -1.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "name": "pure_tilt_y_pos",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.1,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -500.8343065817388,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 0.0,
+          "y": 1.0,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "name": "combined_tilt_xy",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 338.4468373882928,
+          "y": 474.2054405612057,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 0.8139536924370858,
+          "y": -0.5809297604427183,
+          "z": 0.0
+        }
+      }
+    },
+    {
+      "name": "shift_and_tilt",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2500.0,
+        "shift_x": 5.0,
+        "shift_y": -4.0,
+        "tilt_x": 0.09,
+        "tilt_y": 0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -257.06685377757344,
+          "y": 386.18070061642266,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 0.8324350567655685,
+          "y": 0.5541226184408147,
+          "z": 0.0
+        }
+      }
+    }
+  ],
+  "dof_wedge_cases": [
+    {
+      "name": "zero_tilt_finite_dof",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 5.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.05,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -3344.4816053511704
+          },
+          "normal": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        },
+        "far_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -9900.990099009901
+          },
+          "normal": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        },
+        "hinge": null
+      }
+    },
+    {
+      "name": "zero_tilt_exact_hyperfocal",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 5.0,
+        "focus_distance": 10050.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.05,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -5025.0
+          },
+          "normal": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        },
+        "far_plane": null,
+        "hinge": null
+      }
+    },
+    {
+      "name": "zero_tilt_beyond_hyperfocal",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 5.0,
+        "focus_distance": 15000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.05,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": -6012.024048096192
+          },
+          "normal": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 1.0
+          }
+        },
+        "far_plane": null,
+        "hinge": null
+      }
+    },
+    {
+      "name": "tilted_x_pos_wedge",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.03,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 577.9145804241998,
+            "z": -166.12319149501292
+          },
+          "normal": {
+            "x": 0.0,
+            "y": -0.96108133719184,
+            "z": 0.2762655666230316
+          }
+        },
+        "far_plane": {
+          "origin": {
+            "x": 0.0,
+            "y": 586.5707093646896,
+            "z": -151.43591247436612
+          },
+          "normal": {
+            "x": 0.0,
+            "y": -0.9682522267483789,
+            "z": 0.24997524956844416
+          }
+        },
+        "hinge": {
+          "origin": {
+            "x": 0.0,
+            "y": 625.6671647805802,
+            "z": 0.0
+          },
+          "direction": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "tilted_xy_wedge",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.03,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": 329.48139666062366,
+            "y": 461.643760851337,
+            "z": -93.55729258857473
+          },
+          "normal": {
+            "x": -0.5731837171159632,
+            "y": -0.8031005377238808,
+            "z": 0.16275734312386994
+          }
+        },
+        "far_plane": {
+          "origin": {
+            "x": 332.17054051747874,
+            "y": 465.4115805101433,
+            "z": -78.59748869510013
+          },
+          "normal": {
+            "x": -0.5755180540189484,
+            "y": -0.8063712294166752,
+            "z": 0.1361778611496106
+          }
+        },
+        "hinge": {
+          "origin": {
+            "x": 338.4468373882928,
+            "y": 474.2054405612057,
+            "z": 0.0
+          },
+          "direction": {
+            "x": 0.8139536924370858,
+            "y": -0.5809297604427183,
+            "z": 0.0
+          }
+        }
+      }
+    },
+    {
+      "name": "shift_and_tilt_wedge",
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2500.0,
+        "shift_x": 5.0,
+        "shift_y": -4.0,
+        "tilt_x": 0.09,
+        "tilt_y": 0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "max_coc": 0.025,
+      "expected": {
+        "near_plane": {
+          "origin": {
+            "x": -252.08265971075198,
+            "y": 378.6931559234816,
+            "z": -63.96804535677856
+          },
+          "normal": {
+            "x": 0.5487244638381058,
+            "y": -0.8243256366054976,
+            "z": 0.1392433395912508
+          }
+        },
+        "far_plane": {
+          "origin": {
+            "x": -253.2707001127939,
+            "y": 380.47789895074925,
+            "z": -55.95752400082334
+          },
+          "normal": {
+            "x": 0.5500159857243868,
+            "y": -0.8262658355054188,
+            "z": 0.12152030498712302
+          }
+        },
+        "hinge": {
+          "origin": {
+            "x": -257.06685377757344,
+            "y": 386.18070061642266,
+            "z": 0.0
+          },
+          "direction": {
+            "x": 0.8324350567655685,
+            "y": 0.5541226184408147,
+            "z": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "signed_coc_cases": [
+    {
+      "name": "zero_tilt_on_focus",
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -5000.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 2.4e-49
+    },
+    {
+      "name": "zero_tilt_off_axis_on_focus",
+      "point": {
+        "x": 1200.0,
+        "y": -800.0,
+        "z": -5000.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 2.4e-49
+    },
+    {
+      "name": "zero_tilt_near",
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -2500.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": -0.25252525252525254
+    },
+    {
+      "name": "zero_tilt_far",
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -10000.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 0.12626262626262627
+    },
+    {
+      "name": "zero_tilt_far_infinity_approx",
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -1000000.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 0.25126262626262624
+    },
+    {
+      "name": "zero_tilt_front_focal_plane",
+      "point": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -50.0
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": -25.0
+    },
+    {
+      "name": "tilted_x_on_plane",
+      "point": {
+        "x": 120.0,
+        "y": -300.0,
+        "z": -3393.0558995680117
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 1.0716824523443443e-17
+    },
+    {
+      "name": "tilted_x_near_of_plane",
+      "point": {
+        "x": 120.0,
+        "y": -300.0,
+        "z": -3193.0558995680117
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": -0.03501461470807343
+    },
+    {
+      "name": "tilted_x_far_of_plane",
+      "point": {
+        "x": 120.0,
+        "y": -300.0,
+        "z": -3793.0558995680117
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 0.05895173971859895
+    },
+    {
+      "name": "tilted_xy_on_plane",
+      "point": {
+        "x": 200.0,
+        "y": 150.0,
+        "z": -2277.108264970101
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": -4.035979093119983e-17
+    },
+    {
+      "name": "tilted_xy_near",
+      "point": {
+        "x": 200.0,
+        "y": 150.0,
+        "z": -1777.1082649701011
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": -0.09282654579761247
+    },
+    {
+      "name": "tilted_xy_far",
+      "point": {
+        "x": 200.0,
+        "y": 150.0,
+        "z": -3277.108264970101
+      },
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 3000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.07,
+        "tilt_y": -0.05,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": 0.10067584492639133
+    }
+  ],
+  "sample_ray_cases": [
+    {
+      "name": "zero_tilt_center_chief",
+      "sensor_uv": [
+        0.5,
+        0.5
+      ],
+      "aperture_uv": [
+        0.0,
+        0.0
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.0
+        }
+      }
+    },
+    {
+      "name": "zero_tilt_corner_chief",
+      "sensor_uv": [
+        0.0,
+        1.0
+      ],
+      "aperture_uv": [
+        0.0,
+        0.0
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": -0.3276107942478686,
+          "y": 0.21840719616524573,
+          "z": -0.9192222060826841
+        }
+      }
+    },
+    {
+      "name": "zero_tilt_center_rim_x",
+      "sensor_uv": [
+        0.5,
+        0.5
+      ],
+      "aperture_uv": [
+        1.0,
+        0.0
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 12.5,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": -0.0024999921875366207,
+          "y": 0.0,
+          "z": -0.9999968750146484
+        }
+      }
+    },
+    {
+      "name": "zero_tilt_corner_rim_diag",
+      "sensor_uv": [
+        0.2,
+        0.8
+      ],
+      "aperture_uv": [
+        -0.6,
+        0.8
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -7.5,
+          "y": 10.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": -0.20577306935505732,
+          "y": 0.13621297272556682,
+          "z": -0.9690735111380677
+        }
+      }
+    },
+    {
+      "name": "shifted_center_chief",
+      "sensor_uv": [
+        0.5,
+        0.5
+      ],
+      "aperture_uv": [
+        0.0,
+        0.0
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 5000.0,
+        "shift_x": -4.5,
+        "shift_y": 7.5,
+        "tilt_x": 0.0,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": -0.0877932196907915,
+          "y": 0.14632203281798584,
+          "z": -0.9853335543298709
+        }
+      }
+    },
+    {
+      "name": "tilted_x_center_chief",
+      "sensor_uv": [
+        0.5,
+        0.5
+      ],
+      "aperture_uv": [
+        0.0,
+        0.0
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "direction": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.0
+        }
+      }
+    },
+    {
+      "name": "tilted_x_offaxis_rim",
+      "sensor_uv": [
+        0.75,
+        0.25
+      ],
+      "aperture_uv": [
+        0.6,
+        -0.8
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2000.0,
+        "shift_x": 0.0,
+        "shift_y": 0.0,
+        "tilt_x": 0.08,
+        "tilt_y": 0.0,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": 7.5,
+          "y": -9.968017063026194,
+          "z": -0.7991469396917269
+        },
+        "direction": {
+          "x": 0.17002643653765298,
+          "y": -0.11213944674976341,
+          "z": -0.9790381787044693
+        }
+      }
+    },
+    {
+      "name": "shift_and_tilt_rim",
+      "sensor_uv": [
+        0.3,
+        0.7
+      ],
+      "aperture_uv": [
+        -0.5,
+        0.5
+      ],
+      "lens": {
+        "focal_length": 50.0,
+        "f_number": 2.0,
+        "focus_distance": 2500.0,
+        "shift_x": 5.0,
+        "shift_y": -4.0,
+        "tilt_x": 0.09,
+        "tilt_y": 0.06,
+        "sensor_width": 36.0,
+        "sensor_height": 24.0
+      },
+      "expected": {
+        "origin": {
+          "x": -6.205129262784256,
+          "y": 6.224794986148415,
+          "z": 0.9345042603220604
+        },
+        "direction": {
+          "x": -0.040815091952834344,
+          "y": 0.013402591696678526,
+          "z": -0.9990768232747138
+        }
+      }
+    }
+  ]
+}
